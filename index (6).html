@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOR1MULA — Командный мостик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header class="navbar">
+    <div class="logo">FOR<span>1</span>MULA</div>
+    <nav class="nav-links">
+      <a href="#tech">Техника и шины</a>
+      <a href="#fia">FIA и Маршалы</a>
+      <a href="#drivers">Топ-5 Пилотов</a>
+    </nav>
+    <div class="live-badge"><span class="pulse-dot"></span> TELEMETRY LIVE</div>
+  </header>
+
+  <!-- Hero-баннер -->
+  <section class="hero">
+    <div class="hero-tag">РЕГЛАМЕНТ 2026 // ПИТ-УОЛЛ</div>
+    <h1>FOR<span>1</span>MULA: Технологии, Правила и Легенды</h1>
+    <p>Интерактивный гид по миру королевских гонок. Изучай устройство болидов, работу шин, сигналы маршалов и истории величайших пилотов.</p>
+  </section>
+
+  <!-- Раздел 1: Техника и крутящиеся шины -->
+  <section id="tech" class="container">
+    <div class="section-header">
+      <span class="sec-num">01</span>
+      <h2>Техника болида и Шины Pirelli</h2>
+    </div>
+
+    <div class="tech-grid">
+      <!-- Левая карточка: Узлы болида -->
+      <div class="panel">
+        <div class="panel-title">УЗЛЫ БОЛИДА (2026 SPEC)</div>
+        <div class="tech-tabs">
+          <button class="tech-tab active" data-tech="aero">Аэродинамика</button>
+          <button class="tech-tab" data-tech="engine">Силовая установка</button>
+          <button class="tech-tab" data-tech="override">Режим обгона</button>
+          <button class="tech-tab" data-tech="chassis">Шасси и вес</button>
+        </div>
+
+        <div class="telemetry-box" id="tech-display">
+          <div class="telemetry-header">
+            <h3 id="tech-title">Активная аэродинамика (Z-Mode / X-Mode)</h3>
+            <span class="spec-badge" id="tech-badge">ACTIVE AERO</span>
+          </div>
+          <p id="tech-desc">Переднее и заднее антикрылья меняют угол атаки прямо по ходу круга: Z-Mode даёт максимальный прижим в поворотах, а X-Mode открывает плоскости на прямых для снижения сопротивления воздуха.</p>
+          <div class="stat-bars">
+            <div class="stat-row">
+              <span>Эффективность на прямой</span>
+              <div class="bar-bg"><div class="bar-fill" id="tech-bar-1" style="width: 92%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <span>Прижимная сила в поворотах</span>
+              <div class="bar-bg"><div class="bar-fill" id="tech-bar-2" style="width: 85%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая карточка: Крутящиеся шины -->
+      <div class="panel">
+        <div class="panel-title">ШИНЫ PIRELLI — НАЖМИ НА КОЛЕСО</div>
+        <div class="tires-showcase">
+          <!-- SOFT -->
+          <div class="tire-unit active" data-tire="soft" onclick="selectTire('soft', this)">
+            <div class="tire-wheel soft">
+              <div class="tire-rim">
+                <span>P ZERO</span>
+                <strong>SOFT</strong>
+              </div>
+            </div>
+            <span class="tire-label">C5 / Мягкий</span>
+          </div>
+
+          <!-- MEDIUM -->
+          <div class="tire-unit" data-tire="medium" onclick="selectTire('medium', this)">
+            <div class="tire-wheel medium">
+              <div class="tire-rim">
+                <span>P ZERO</span>
+                <strong>MED</strong>
+              </div>
+            </div>
+            <span class="tire-label">C3 / Средний</span>
+          </div>
+
+          <!-- HARD -->
+          <div class="tire-unit" data-tire="hard" onclick="selectTire('hard', this)">
+            <div class="tire-wheel hard">
+              <div class="tire-rim">
+                <span>P ZERO</span>
+                <strong>HARD</strong>
+              </div>
+            </div>
+            <span class="tire-label">C1 / Жёсткий</span>
+          </div>
+        </div>
+
+        <div class="telemetry-box" id="tire-display">
+          <div class="telemetry-header">
+            <h3 id="tire-title">Soft — Красный ободок (Максимальный держак)</h3>
+            <span class="spec-badge" id="tire-temp">100–115°C</span>
+          </div>
+          <p id="tire-desc">Самый мягкий состав резины. Обеспечивает феноменальное сцепление с асфальтом и лучшее время на одном круге (идеально для квалификации), но быстро перегревается и изнашивается в гонке.</p>
+          <div class="stat-bars">
+            <div class="stat-row">
+              <span>Сцепление с трассой (Grip)</span>
+              <div class="bar-bg"><div class="bar-fill" id="tire-grip" style="width: 96%; background: #ff2800;"></div></div>
+            </div>
+            <div class="stat-row">
+              <span>Износостойкость (Ресурс)</span>
+              <div class="bar-bg"><div class="bar-fill" id="tire-life" style="width: 35%; background: #ff2800;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел 2: FIA и Пост Маршалов -->
+  <section id="fia" class="container">
+    <div class="section-header">
+      <span class="sec-num">02</span>
+      <h2>Дирекция гонки FIA: Сигналы маршалов</h2>
+    </div>
+
+    <div class="panel fia-wrapper">
+      <div class="flag-buttons">
+        <button class="f-btn green active" onclick="changeFlag('green', this)">Зелёный флаг</button>
+        <button class="f-btn yellow" onclick="changeFlag('yellow', this)">Жёлтый флаг</button>
+        <button class="f-btn red" onclick="changeFlag('red', this)">Красный флаг</button>
+        <button class="f-btn blue" onclick="changeFlag('blue', this)">Синий флаг</button>
+        <button class="f-btn checkered" onclick="changeFlag('checkered', this)">Клетчатый флаг</button>
+      </div>
+
+      <!-- Анимированная сцена с трассой и маршалами -->
+      <div class="track-scene">
+        <div class="safety-fence"></div>
+        <div class="curb-strip"></div>
+        <div class="asphalt-road"></div>
+
+        <!-- Маршал №1 с флагом -->
+        <div class="marshal m1">
+          <svg width="54" height="72" viewBox="0 0 60 80" fill="none">
+            <!-- Ноги -->
+            <rect x="20" y="50" width="7" height="24" rx="3" fill="#e65100"/>
+            <rect x="31" y="50" width="7" height="24" rx="3" fill="#e65100"/>
+            <!-- Комбинезон -->
+            <rect x="17" y="25" width="24" height="28" rx="6" fill="#ff6d00"/>
+            <!-- Светоотражающие полосы -->
+            <rect x="17" y="34" width="24" height="3" fill="#ccff00"/>
+            <rect x="17" y="42" width="24" height="3" fill="#ccff00"/>
+            <!-- Голова и наушники -->
+            <circle cx="29" cy="14" r="9" fill="#ffd1a9"/>
+            <path d="M19 14C19 8 39 8 39 14" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+            <rect x="16" y="11" width="5" height="8" rx="2" fill="#e10600"/>
+            <rect x="37" y="11" width="5" height="8" rx="2" fill="#e10600"/>
+          </svg>
+          <!-- Флагшток и полотно -->
+          <div class="flag-pole">
+            <div class="flag-cloth" id="flag-cloth"></div>
+          </div>
+        </div>
+
+        <!-- Маршал №2 (патрулирует вдоль отбойника) -->
+        <div class="marshal m2">
+          <svg width="50" height="68" viewBox="0 0 60 80" fill="none">
+            <rect x="20" y="50" width="7" height="24" rx="3" fill="#e65100"/>
+            <rect x="31" y="50" width="7" height="24" rx="3" fill="#e65100"/>
+            <rect x="17" y="25" width="24" height="28" rx="6" fill="#ff6d00"/>
+            <rect x="17" y="34" width="24" height="3" fill="#ccff00"/>
+            <circle cx="29" cy="14" r="9" fill="#ffd1a9"/>
+            <path d="M19 14C19 8 39 8 39 14" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+            <!-- Рация в руке -->
+            <rect x="42" y="24" width="5" height="12" rx="1" fill="#111"/>
+            <line x1="44" y1="18" x2="44" y2="24" stroke="#888" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Инфо-карточка справа на сцене -->
+        <div class="flag-readout">
+          <div class="status-pill" id="flag-code">TRACK CLEAR</div>
+          <h3 id="flag-title">Зелёный флаг — Трасса чиста</h3>
+          <p id="flag-text">Опасность на участке миновала. Пилотам разрешено атаковать на пределе, использовать режимы обгона и бороться за позиции.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел 3: Топ-5 Пилотов -->
+  <section id="drivers" class="container">
+    <div class="section-header">
+      <span class="sec-num">03</span>
+      <h2>Зал славы: Топ-5 Пилотов</h2>
+    </div>
+    <p class="section-sub">Нажми на карточку любого гонщика, чтобы открыть его досье и историю выступлений.</p>
+
+    <div class="drivers-grid" id="drivers-grid"></div>
+  </section>
+
+  <!-- Модальное окно пилота -->
+  <div class="modal-backdrop" id="driver-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeDriverModal()">✕</button>
+      <div class="modal-photo" id="modal-photo-box"></div>
+      <div class="modal-content">
+        <div class="modal-top-meta">
+          <span class="driver-number" id="modal-num">#5</span>
+          <span class="driver-titles" id="modal-titles">4-кратный чемпион мира</span>
+        </div>
+        <h3 id="modal-name">Себастьян Феттель</h3>
+        <div class="modal-teams" id="modal-teams">Команды: Red Bull Racing, Ferrari, Aston Martin</div>
+        <p class="modal-bio" id="modal-bio"></p>
+        <div class="modal-stats">
+          <div class="m-stat">
+            <strong id="modal-wins">53</strong>
+            <span>Победы</span>
+          </div>
+          <div class="m-stat">
+            <strong id="modal-poles">57</strong>
+            <span>Поулы</span>
+          </div>
+          <div class="m-stat">
+            <strong id="modal-podiums">122</strong>
+            <span>Подиумы</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    FOR1MULA Project // Сделано на HTML5, CSS3 & Vanilla JS
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
